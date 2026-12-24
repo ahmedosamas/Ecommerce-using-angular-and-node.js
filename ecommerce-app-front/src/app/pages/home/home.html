@@ -1,0 +1,44 @@
+<div class="container py-4">
+  <div class="p-4 p-md-5 mb-5 rounded-4 text-white bg-primary bg-gradient shadow-sm">
+    <div class="col-lg-8">
+      <h1 class="display-5 fw-bold mb-2">Ecommerce App</h1>
+      <p class="lead mb-0 opacity-75">Discover quality electronics, home essentials, and more at great prices.</p>
+    </div>
+  </div>
+
+  <h2 class="fw-bold mb-4">Featured Products</h2>
+
+  @if (productService.products.error()) {
+    <h2 class="text-danger text-center">Load data, please try again later</h2>
+  } @else if (productService.products.isLoading()) {
+    <p class="text-center">Loading...</p>
+  } @else if (productService.products.value()) {
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+      @for (product of productService.products.value()!.data; track product._id) {
+        <div class="col">
+          <app-card [product]="product">
+            <div button class="d-flex gap-2 w-100">
+              <button
+                class="btn btn-outline-primary btn-sm flex-grow-1"
+                (click)="router.navigateByUrl('/products/' + product._id)"
+              >
+                Show More
+              </button>
+              <button
+                class="btn btn-primary btn-sm flex-grow-1"
+                (click)="cartService.addItem(product)"
+              >
+                <i class="bi bi-cart-plus"></i> Add
+                @if (cartService.getItemQuantity(product._id) > 0) {
+                  <span class="badge text-bg-light text-primary ms-1">
+                    +{{ cartService.getItemQuantity(product._id) }}
+                  </span>
+                }
+              </button>
+            </div>
+          </app-card>
+        </div>
+      }
+    </div>
+  }
+</div>

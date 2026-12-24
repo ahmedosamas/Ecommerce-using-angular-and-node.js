@@ -1,0 +1,8 @@
+<div class="mt-5 d-flex justify-content-center">
+  <ngb-pagination
+    [collectionSize]="total()"
+    [page]="productService.page()"
+    [pageSize]="productService.limit()"
+    (pageChange)="productService.page.set($event)"
+  />
+</div>

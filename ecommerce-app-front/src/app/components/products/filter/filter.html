@@ -1,0 +1,15 @@
+<label for="category" class="form-label">Category</label>
+<select
+  id="category"
+  class="form-select"
+  [ngModel]="productService.category()"
+  (ngModelChange)="onCategoryChange($event)"
+>
+  <option value="">All</option>
+  <option value="electronics">Electronics</option>
+  <option value="clothes">Clothes</option>
+  <option value="home">Home</option>
+  <option value="books">Books</option>
+  <option value="sports">Sports</option>
+  <option value="toys">Toys</option>
+</select>

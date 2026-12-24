@@ -1,0 +1,91 @@
+<form id="product-form" (submit)="onSubmit($event)">
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input
+      type="text"
+      class="form-control"
+      id="name"
+      placeholder="Enter product name"
+      [class.is-invalid]="showError(productForm.name)"
+      [formField]="productForm.name"
+    />
+    @if (showError(productForm.name)) {
+      <small class="text-danger">{{ productForm.name().errors()[0].message }}</small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="price" class="form-label">Price</label>
+    <input
+      type="number"
+      class="form-control"
+      id="price"
+      placeholder="Enter product price"
+      [class.is-invalid]="showError(productForm.price)"
+      [formField]="productForm.price"
+    />
+    @if (showError(productForm.price)) {
+      <small class="text-danger">{{ productForm.price().errors()[0].message }}</small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="category" class="form-label">Category</label>
+    <select
+      class="form-select"
+      id="category"
+      [class.is-invalid]="showError(productForm.category)"
+      [formField]="productForm.category"
+    >
+      <option value="">Choose category</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothes">Clothes</option>
+      <option value="home">Home</option>
+      <option value="books">Books</option>
+      <option value="sports">Sports</option>
+      <option value="toys">Toys</option>
+    </select>
+    @if (showError(productForm.category)) {
+      <small class="text-danger">{{ productForm.category().errors()[0].message }}</small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description</label>
+    <textarea
+      class="form-control"
+      id="description"
+      rows="3"
+      placeholder="Enter product description"
+      [class.is-invalid]="showError(productForm.description)"
+      [formField]="productForm.description"
+    ></textarea>
+    @if (showError(productForm.description)) {
+      <small class="text-danger">{{ productForm.description().errors()[0].message }}</small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="image" class="form-label">Image</label>
+    <input
+      type="file"
+      class="form-control"
+      id="image"
+      accept="image/*"
+      [class.is-invalid]="imageError() !== ''"
+      (change)="onImageChange($event)"
+    />
+    @if (imageError() !== '') {
+      <small class="text-danger">{{ imageError() }}</small>
+    }
+  </div>
+
+  @if (imagePreview()) {
+    <img
+      [src]="imagePreview()"
+      alt="product preview"
+      class="img-thumbnail"
+      style="width: 100px; height: 100px; object-fit: cover;"
+    />
+  }
+</form>

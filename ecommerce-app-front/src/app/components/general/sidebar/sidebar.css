@@ -1,0 +1,10 @@
+.admin-sidebar {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .admin-sidebar {
+    width: 260px;
+    min-height: 100vh;
+  }
+}

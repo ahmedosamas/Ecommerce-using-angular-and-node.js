@@ -1,0 +1,9 @@
+<label for="search" class="form-label">Search</label>
+<input
+  id="search"
+  type="text"
+  class="form-control"
+  placeholder="Search by product name"
+  [ngModel]="productService.search()"
+  (ngModelChange)="onSearchChange($event)"
+/>

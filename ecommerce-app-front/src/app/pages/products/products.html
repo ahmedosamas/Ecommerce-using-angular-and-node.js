@@ -1,0 +1,56 @@
+<div class="container py-5">
+  <h1 class="text-center text-primary mb-4">Products Page</h1>
+
+  <app-search />
+
+  <div class="row my-4">
+    <div class="col-6">
+      <app-filter />
+    </div>
+    <div class="col-6">
+      <app-sort />
+    </div>
+  </div>
+
+  @if (productService.products.error()) {
+    <h2 class="text-danger text-center">Load data, please try again later</h2>
+  } @else if (productService.products.isLoading()) {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+      @for (placeholder of placeholders; track placeholder) {
+        <div class="col">
+          <app-placeholder />
+        </div>
+      }
+    </div>
+  } @else if (productService.products.value()) {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+      @for (product of productService.products.value()!.data; track product._id) {
+        <div class="col">
+          <app-card [product]="product">
+            <div button class="d-flex gap-2 w-100">
+              <button
+                class="btn btn-outline-primary btn-sm flex-grow-1"
+                (click)="router.navigateByUrl('/products/' + product._id)"
+              >
+                Show More
+              </button>
+              <button
+                class="btn btn-primary btn-sm flex-grow-1"
+                (click)="cartService.addItem(product)"
+              >
+                <i class="bi bi-cart-plus"></i> Add
+                @if (cartService.getItemQuantity(product._id) > 0) {
+                  <span class="badge text-bg-light text-primary ms-1">
+                    +{{ cartService.getItemQuantity(product._id) }}
+                  </span>
+                }
+              </button>
+            </div>
+          </app-card>
+        </div>
+      }
+    </div>
+
+    <app-pagination [total]="productService.products.value()!.total" />
+  }
+</div>

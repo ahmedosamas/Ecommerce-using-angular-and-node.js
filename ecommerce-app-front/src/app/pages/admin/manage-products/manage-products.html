@@ -1,0 +1,21 @@
+<div class="container py-5">
+  <h1 class="text-center text-primary mb-4">Manage Products Page</h1>
+
+  <div class="d-flex justify-content-end mb-4">
+    <button class="btn btn-primary" (click)="openAdd()">Add Product</button>
+  </div>
+
+  @if (productService.products.error()) {
+    <h2 class="text-danger text-center">Load data, please try again later</h2>
+  } @else if (productService.products.isLoading()) {
+    <h2 class="text-center">Loading...</h2>
+  } @else if (productService.products.value()) {
+    <div class="d-flex flex-column">
+      @for (product of productService.products.value()!.data; track product._id) {
+        <app-admin-card [product]="product" />
+      }
+    </div>
+
+    <app-pagination [total]="productService.products.value()!.total" />
+  }
+</div>

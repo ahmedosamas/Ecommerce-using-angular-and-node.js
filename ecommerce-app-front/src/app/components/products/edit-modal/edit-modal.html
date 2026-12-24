@@ -1,0 +1,16 @@
+<div class="modal-header">
+  <h4 class="modal-title">Edit Product</h4>
+  <button type="button" class="btn-close" (click)="activeModal.dismiss()"></button>
+</div>
+<div class="modal-body">
+  @if (productService.product.value()?.data) {
+    <app-product-form
+      [product]="productService.product.value()!.data!"
+      (productSubmitted)="updateProduct($event)"
+    />
+  }
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="activeModal.close()">Close</button>
+  <button type="submit" form="product-form" class="btn btn-primary">Update Product</button>
+</div>

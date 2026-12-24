@@ -1,0 +1,13 @@
+<label for="sort" class="form-label">Sort</label>
+<select
+  id="sort"
+  class="form-select"
+  [ngModel]="productService.sort()"
+  (ngModelChange)="onSortChange($event)"
+>
+  <option value="">Default</option>
+  <option value="name">Name from A to Z</option>
+  <option value="-name">Name from Z to A</option>
+  <option value="price">Price from low to high</option>
+  <option value="-price">Price from high to low</option>
+</select>
